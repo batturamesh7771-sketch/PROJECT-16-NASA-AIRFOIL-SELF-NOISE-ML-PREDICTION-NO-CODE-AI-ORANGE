@@ -1,152 +1,205 @@
+<div align="center">
+
 # Project 16: Machine Learning Model Prediction, Development, Testing & Deployment — NASA Airfoil Self-Noise (No-Code AI with Orange Data Mining)
 
-![Platform](https://img.shields.io/badge/Platform-Orange%20Data%20Mining%203.41.0-orange)
-![Approach](https://img.shields.io/badge/AI%20Workflow-No--Code%20Visual%20ML-blue)
-![Dataset](https://img.shields.io/badge/UCI%20Dataset%20ID-291%20(1%2C503%20x%206)-success)
-![Domain](https://img.shields.io/badge/Domain-Aerospace%20%26%20Aeroacoustics-navy)
-![License](https://img.shields.io/badge/License-MIT-green)
+### *Comparative Aeroacoustic Regression Study Using Experimental NASA NACA 0012 Wind-Tunnel Data & Visual No-Code Machine Learning*
 
-**A complete, end-to-end, reproducible No-Code AI / Visual Machine Learning engineering project predicting NASA NACA 0012 airfoil trailing-edge self-noise from experimental wind-tunnel data using Orange Data Mining 3.41.0.**
+![Platform](https://img.shields.io/badge/Platform-Orange%20Data%20Mining%203.41.0-FF8000?style=for-the-badge)
+![Workflow](https://img.shields.io/badge/AI%20Workflow-No--Code%20Visual%20ML-1E3A8A?style=for-the-badge)
+![Dataset](https://img.shields.io/badge/UCI%20ID%20291-1%2C503%20x%206%20Verified-0F766E?style=for-the-badge)
+![Best Model](https://img.shields.io/badge/Random%20Forest%20R%C2%B2-0.9225%20(RMSE%201.919%20dB)-2563EB?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)
 
-> **Quick Download (Complete Improved Repository Bundle):**  
-> [**`PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip`**](PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip) — unified archive containing the original UCI download ZIP, raw `.dat`, validated/corrupted/cleaned CSVs, all `.ows` Orange workflows, all Python automation/verification scripts, visual evidence PNGs, clean final PDF & Word `.docx` reports, Excel compliance/QA logs, and Viva Guide.
+<p>
+  <a href="PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip"><strong>Download Complete Full ZIP</strong></a> &nbsp;&bull;&nbsp;
+  <a href="06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report.pdf"><strong>Final Report (PDF)</strong></a> &nbsp;&bull;&nbsp;
+  <a href="06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report_Final.docx"><strong>Word Report (DOCX)</strong></a> &nbsp;&bull;&nbsp;
+  <a href="09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows"><strong>Portable Orange Workflow (.ows)</strong></a> &nbsp;&bull;&nbsp;
+  <a href="00_PROMPTS_AND_SPECIFICATION/"><strong>Prompts &amp; Specs</strong></a> &nbsp;&bull;&nbsp;
+  <a href="08_VIVA_PREPARATION/Airfoil_Project_Viva_Guide.pdf"><strong>Viva Guide (PDF)</strong></a>
+</p>
+
+</div>
+
+---
+
+## Key Empirical Outcomes
+
+| Metric / Deliverable | Verified Outcome | Source Evidence |
+|---|---|---|
+| **Primary Dataset** | UCI ID 291 (*Airfoil Self-Noise*), `1,503` rows x `6` numeric attributes, `0` missing | [`airfoil_original.csv`](02_DATA/CONVERTED/airfoil_original.csv) |
+| **No-Code Pipeline Scale** | `26` Orange widgets, `33` signal links, `0` errors across clean & isolated reopen QA | [`Airfoil_DSAI_Complete_Workflow.ows`](09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows) |
+| **Champion Model (10-Fold CV)** | **Random Forest (100 Trees):** `RMSE = 1.9194 dB`, `MAE = 1.3863 dB`, `R² = 0.9225` | [`model_comparison_results.csv`](04_ANALYSIS/MODEL_COMPARISON/model_comparison_results.csv) |
+| **Residual Tolerance Coverage** | `78.78%` (`1,184 / 1,503`) within `+/- 2.0 dB` &nbsp;\|&nbsp; `97.80%` (`1,470 / 1,503`) within `+/- 5.0 dB` | [`residual_analysis_summary.txt`](04_ANALYSIS/VALIDATION/residual_analysis_summary.txt) |
+| **Complete Package Bundle** | Unified full ZIP (`PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip`) containing code, data, prompts, `.ows`, images, PDF & DOCX | [`PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip`](PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip) |
 
 ---
 
 ## Table of Contents
 
-1. [Introduction & Engineering Problem](#1-introduction--engineering-problem)
-2. [Project Sequence & Visual Workflow Walkthrough](#2-project-sequence--visual-workflow-walkthrough)
-   - [Step 1: Dataset Ingestion, Cryptographic Preservation & Metadata Audit](#step-1-dataset-ingestion-cryptographic-preservation--metadata-audit)
-   - [Step 2: Exploratory Data Analysis (EDA) in Orange Data Mining](#step-2-exploratory-data-analysis-eda-in-orange-data-mining)
-   - [Step 3: Data Quality Fault Injection & Reproducible Cleaning Pipeline](#step-3-data-quality-fault-injection--reproducible-cleaning-pipeline)
-   - [Step 4: Complete No-Code Orange ML Pipeline Architecture](#step-4-complete-no-code-orange-ml-pipeline-architecture)
-   - [Step 5: Model Development, Fold-Safe Preprocessing & 10-Fold CV Comparison](#step-5-model-development-fold-safe-preprocessing--10-fold-cv-comparison)
-   - [Step 6: Controlled Hyperparameter Experiment (Random Forest Tree Count)](#step-6-controlled-hyperparameter-experiment-random-forest-tree-count)
-   - [Step 7: Out-of-Fold Predictions & Residual Error Diagnostics](#step-7-out-of-fold-predictions--residual-error-diagnostics)
-   - [Step 8: Clean Reports, Viva Preparation & Portable Submission Testing](#step-8-clean-reports-viva-preparation--portable-submission-testing)
-3. [Repository Structure & Direct File Links](#3-repository-structure--direct-file-links)
-4. [How to Open, Run & Test Locally in Orange Data Mining](#4-how-to-open-run--test-locally-in-orange-data-mining)
-5. [Technical Boundaries & Responsible AI Governance](#5-technical-boundaries--responsible-ai-governance)
-6. [References](#6-references)
-7. [Author & License](#7-author--license)
+1. [Introduction & Aerospace Engineering Problem](#1-introduction--aerospace-engineering-problem)
+2. [Visual System & Orange Workflow Architecture](#2-visual-system--orange-workflow-architecture)
+3. [Technical Reports & Visual Page Previews](#3-technical-reports--visual-page-previews)
+4. [Complete Project Sequence & Evidence Gallery](#4-complete-project-sequence--evidence-gallery)
+5. [Prompt Specifications, Scripts & Data Dictionary](#5-prompt-specifications-scripts--data-dictionary)
+6. [Complete Repository Directory & Direct Links](#6-complete-repository-directory--direct-links)
+7. [How to Open, Run & Test Locally in Orange Data Mining](#7-how-to-open-run--test-locally-in-orange-data-mining)
+8. [Technical Boundaries & Responsible AI Governance](#8-technical-boundaries--responsible-ai-governance)
+9. [References](#9-references)
+10. [Author & License](#10-author--license)
 
 ---
 
-## 1. Introduction & Engineering Problem
+## 1. Introduction & Aerospace Engineering Problem
 
-Aerodynamic noise generated by lifting surfaces is a major design constraint across subsonic aircraft wings, wind-turbine blades, and urban air mobility rotors. When airflow passes over an airfoil at moderate-to-high Reynolds numbers, pressure fluctuations within the boundary layer scatter at the sharp trailing edge into far-field acoustic radiation—a phenomenon known as **airfoil self-noise** (Brooks, Pope, & Marcolini, 1989).
+Aerodynamic noise generated by lifting surfaces is a critical design constraint in modern subsonic commercial aviation, wind-turbine rotor blades, and electric vertical takeoff and landing (eVTOL) urban air mobility platforms. When boundary-layer turbulence flows past the sharp trailing edge of a wing section, hydrodynamic surface-pressure fluctuations scatter into far-field acoustic waves—creating **airfoil self-noise** (Brooks, Pope, & Marcolini, 1989).
 
-This project investigates whether supervised machine-learning regression models built inside a **No-Code Visual AI workflow (Orange Data Mining 3.41.0)** can predict **Scaled Sound Pressure Level (`scaled-sound-pressure`, dB)** from five experimental aerodynamic parameters measured on NASA **NACA 0012** airfoils in an anechoic wind tunnel:
+This repository implements an end-to-end **No-Code Visual Machine Learning pipeline in Orange Data Mining 3.41.0** on NASA Langley anechoic wind-tunnel measurements of **NACA 0012** airfoils (`1,503` tests), predicting **Scaled Sound Pressure Level (`scaled-sound-pressure`, dB)** from five continuous experimental inputs:
 
-1. **Frequency (`frequency`, Hz)** — One-third octave center frequency (`200` to `20,000 Hz`)
-2. **Angle of Attack (`attack-angle`, degrees)** — Geometric angle (`0.0` to `22.2 deg`)
-3. **Chord Length (`chord-length`, m)** — Airfoil chord (`0.0254` to `0.3048 m`)
-4. **Free-Stream Velocity (`free-stream-velocity`, m/s)** — Tunnel airflow speed (`31.7` to `71.3 m/s`)
-5. **Suction-Side Displacement Thickness (`suction-side-displacement-thickness`, m)** — Boundary-layer parameter (`0.000401` to `0.058411 m`)
+| # | Parameter Name | Unit | Observed Range | Physical Role |
+|---|---|---|---|---|
+| 1 | `frequency` | Hz | `200.0 – 20,000.0` | One-third octave acoustic spectral band |
+| 2 | `attack-angle` | degrees | `0.0 – 22.2` (`27` values) | Geometric airfoil incidence shaping pressure gradient |
+| 3 | `chord-length` | m | `0.0254 – 0.3048` (`6` sizes) | Airfoil chord length governing trailing-edge scale |
+| 4 | `free-stream-velocity` | m/s | `31.7 – 71.3` (`4` speeds) | Tunnel airflow velocity (classical $U_\infty^5$ scaling) |
+| 5 | `suction-side-displacement-thickness` | m | `0.000401 – 0.058411` | Suction-surface boundary-layer displacement thickness $\delta^*$ |
+| **Target** | **`scaled-sound-pressure`** | **dB** | **`103.380 – 140.987`** | **Continuously measured acoustic sound pressure level** |
 
 **Primary Research Question:**  
 *"How accurately can different machine-learning regression algorithms predict the scaled sound pressure level of an airfoil based on its aerodynamic and experimental parameters?"*
 
 ---
 
-## 2. Project Sequence & Visual Workflow Walkthrough
+## 2. Visual System & Orange Workflow Architecture
+
+Unlike code-only scripts where preprocessing leakage can occur invisibly, Orange Data Mining explicitly wires **feature standardization (`NormalizeBySD`, target $Y$ unchanged)** into the `Preprocessor` input of `Test and Score`, guaranteeing fold-isolated scaling during **10-fold cross-validation**:
+
+```mermaid
+flowchart LR
+    A["UCI ZIP & Raw .dat<br/>1,503 x 6 Numeric"] --> B["Orange File Widget<br/>+ Select Columns"]
+    B --> C["Branch A: EDA & Plots<br/>Stats, Scatter, Distributions, Box Plot"]
+    B --> D["Preprocess<br/>Fold-Safe Normalize X (SD)"]
+    B --> E["Learners<br/>OLS | RF-100 | RBF-SVM<br/>Controlled: RF 50 / 100 / 200"]
+    D --> F["Test and Score<br/>10-Fold CV (seed=42)"]
+    E --> F
+    F --> G["Metrics Export<br/>RMSE, MAE, MAPE, R²"]
+    F --> H["Predictions + Formula<br/>Residual = Actual - Pred"]
+    H --> I["Residual Diagnostics<br/>Scatter & Histogram"]
+    J["Isolated Quality Branch<br/>Corrupted (1,513) -> Cleaned (1,503)"] --> K["Orange QC Verification<br/>Missing / Dup / Outlier Recovery"]
+```
+
+![Complete Orange 3.41.0 Visual ML Workflow](05_EVIDENCE/ORANGE_WORKFLOW/orange_complete_workflow_canvas.png)
+
+---
+
+## 3. Technical Reports & Visual Page Previews
+
+All final reports, editable documents, and oral viva guides are included directly in [`06_REPORT/`](06_REPORT/), [`08_VIVA_PREPARATION/`](08_VIVA_PREPARATION/), and [`09_FINAL_SUBMISSION/`](09_FINAL_SUBMISSION/):
+
+| Report Deliverable | Format & Pages | Notes | Direct Link |
+|---|---|---|---|
+| **Final Technical Report (Submission Clean PDF)** | PDF (`12` pages) | `1` Cover + `9` Main Body Pages + `2` References/Contributions/AI Pages | [`Airfoil_Self_Noise_DSAI_Project_Report.pdf`](06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report.pdf) |
+| **Submission Directory Copy** | PDF (`12` pages) | Identical clean copy inside portable submission bundle | [`Airfoil_Self_Noise_DSAI_Report.pdf`](09_FINAL_SUBMISSION/Airfoil_Self_Noise_DSAI_Report.pdf) |
+| **Final Word Report (Editable)** | DOCX (`1.85 MB`) | Cover Page features larger `13.5pt` bold clickable links to `.ows` workflows, data & ZIP | [`Airfoil_Self_Noise_DSAI_Project_Report_Final.docx`](06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report_Final.docx) |
+| **Report Web Source** | HTML | Single-file semantic source used for clean PDF compilation | [`Airfoil_Self_Noise_DSAI_Project_Report.html`](06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report.html) |
+| **Viva & Workflow Demo Guide** | PDF (`4` pages) | `28` grounded Q&As + 3-member live Orange workflow demo script | [`Airfoil_Project_Viva_Guide.pdf`](08_VIVA_PREPARATION/Airfoil_Project_Viva_Guide.pdf) |
+
+### Preview Pages Rendered Directly from the Final Report PDF
+
+| Cover Page (`Page 1`) | Workflow & Models Overview (`Page 7`) |
+|---|---|
+| ![Report Cover Page](05_EVIDENCE/REPORT_PREVIEW/report_p01_cover.png) | ![Report Workflow Page](05_EVIDENCE/REPORT_PREVIEW/report_p07_workflow.png) |
+| **Controlled Experiment & Engineering Analysis (`Page 8`)** | **Discussion, Responsible AI & Conclusion (`Page 10`)** |
+| ![Report Results and Experiment Page](05_EVIDENCE/REPORT_PREVIEW/report_p08_results_experiment.png) | ![Report Conclusion Page](05_EVIDENCE/REPORT_PREVIEW/report_p10_discussion_conclusion.png) |
+
+---
+
+## 4. Complete Project Sequence & Evidence Gallery
 
 ### Step 1: Dataset Ingestion, Cryptographic Preservation & Metadata Audit
+* Preserved original UCI download archive [`airfoil+self+noise.zip`](02_DATA/ORIGINAL/airfoil+self+noise.zip) (`60,126 B`) and read-only raw file [`airfoil_self_noise.dat`](02_DATA/ORIGINAL/airfoil_self_noise.dat) (`59,984 B`, SHA-256 `74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3`).
+* Deterministic Python conversion ([`convert_dat_to_csv.py`](07_SCRIPTS_AND_UTILITIES/convert_dat_to_csv.py)) produced [`airfoil_original.csv`](02_DATA/CONVERTED/airfoil_original.csv) (`1,503 x 6`, `0` missing, `0` duplicates).
+* **Metadata Discrepancy Discovered:** UCI API JSON ([`uci_dataset_291_metadata.json`](02_DATA/DATA_AUDIT/uci_dataset_291_metadata.json)) incorrectly tags `attack-angle` as `Binary`; empirical inspection proves `27` distinct numeric values (`0.0–22.2 deg`, `23` non-integer decimals).
 
-* **Official Source:** UCI Machine Learning Repository — Dataset ID 291 ([UCI Official Dataset Page](https://archive.ics.uci.edu/dataset/291/airfoil%2Bself%2Bnoise))
-* **Original Downloaded Archive:** [`02_DATA/ORIGINAL/airfoil+self+noise.zip`](02_DATA/ORIGINAL/airfoil+self+noise.zip) (`60,126 bytes`)
-* **Preserved Raw Data:** [`02_DATA/ORIGINAL/airfoil_self_noise.dat`](02_DATA/ORIGINAL/airfoil_self_noise.dat) (`59,984 bytes`)
-  * **SHA-256:** `74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3` ([`original_dataset_sha256.txt`](02_DATA/DATA_AUDIT/original_dataset_sha256.txt))
-* **Structured CSV Conversion:** [`07_SCRIPTS_AND_UTILITIES/convert_dat_to_csv.py`](07_SCRIPTS_AND_UTILITIES/convert_dat_to_csv.py) -> [`02_DATA/CONVERTED/airfoil_original.csv`](02_DATA/CONVERTED/airfoil_original.csv)
-  * Audited `1,503` rows x `6` numeric columns, `0` missing values, `0` blank lines, `0` duplicate rows.
-  * **Key Audit Finding:** Official UCI API metadata ([`uci_dataset_291_metadata.json`](02_DATA/DATA_AUDIT/uci_dataset_291_metadata.json)) mislabels `attack-angle` as `Binary`, whereas raw data inspection proves `27` distinct numeric angles (`0.0` to `22.2 deg`, `23` non-integer values).
-
-| File / Inspection View | Orange Data Info |
-|---|---|
-| ![Orange File Widget](05_EVIDENCE/DATASET/orange_file_widget.png) | ![Orange Column Statistics](05_EVIDENCE/DATASET/orange_column_statistics.png) |
+| Orange File Loader | Orange Select Columns | Orange Column Statistics |
+|---|---|---|
+| ![File Widget](05_EVIDENCE/DATASET/orange_file_widget.png) | ![Select Columns Widget](05_EVIDENCE/DATASET/orange_select_columns_widget.png) | ![Column Statistics](05_EVIDENCE/DATASET/orange_column_statistics.png) |
 
 ---
 
 ### Step 2: Exploratory Data Analysis (EDA) in Orange Data Mining
-
-Using [`03_ORANGE_WORKFLOW/Airfoil_EDA_Checkpoint.ows`](03_ORANGE_WORKFLOW/Airfoil_EDA_Checkpoint.ows), aerodynamic feature distributions and bivariate aeroacoustic interactions were explored visually inside Orange 3.41.0:
+Executed in [`Airfoil_EDA_Checkpoint.ows`](03_ORANGE_WORKFLOW/Airfoil_EDA_Checkpoint.ows) via [`run_orange_eda.py`](07_SCRIPTS_AND_UTILITIES/run_orange_eda.py):
 
 ![Orange EDA Workflow Canvas](05_EVIDENCE/ORANGE_WORKFLOW/orange_eda_canvas.png)
 
-* **Correlation Summary ([`eda_correlations_and_groups.txt`](04_ANALYSIS/EXPLORATORY_ANALYSIS/eda_correlations_and_groups.txt)):**
-  * `frequency`: Pearson $r = -0.3907$, Spearman $\rho = -0.3408$ (strongest inverse correlation; ultrasonic boundary-layer roll-off)
-  * `suction-side-displacement-thickness`: Pearson $r = -0.3127$, Spearman $\rho = -0.2798$
-  * `chord-length`: Pearson $r = -0.2362$, Spearman $\rho = -0.2430$ (`0.0254 m` mean `127.02 dB` vs `0.3048 m` mean `121.90 dB`)
-  * `attack-angle`: Pearson $r = -0.1561$, Spearman $\rho = -0.1408$
-  * `free-stream-velocity`: Pearson $r = +0.1251$, Spearman $\rho = +0.1162$
+* **Verified Linear & Monotonic Correlations ([`eda_correlations_and_groups.txt`](04_ANALYSIS/EXPLORATORY_ANALYSIS/eda_correlations_and_groups.txt)):** `frequency` ($r = -0.3907$, $\rho = -0.3408$), `suction-side-displacement-thickness` ($r = -0.3127$), `chord-length` ($r = -0.2362$), `attack-angle` ($r = -0.1561$), and `free-stream-velocity` ($r = +0.1251$).
 
-| Frequency vs SSPL | Attack Angle vs SSPL | SSPL Distribution Box Plot |
+| Frequency vs SSPL | Attack Angle vs SSPL | Free-Stream Velocity vs SSPL |
 |---|---|---|
-| ![Frequency vs SSPL](05_EVIDENCE/VISUALIZATIONS/plot1_frequency_vs_sspl.png) | ![Attack Angle vs SSPL](05_EVIDENCE/VISUALIZATIONS/plot2_attack_angle_vs_sspl.png) | ![SSPL Box Plot](05_EVIDENCE/VISUALIZATIONS/plot7_boxplot_sspl_original.png) |
+| ![Frequency vs SSPL](05_EVIDENCE/VISUALIZATIONS/plot1_frequency_vs_sspl.png) | ![Attack Angle vs SSPL](05_EVIDENCE/VISUALIZATIONS/plot2_attack_angle_vs_sspl.png) | ![Velocity vs SSPL](05_EVIDENCE/VISUALIZATIONS/plot3_velocity_vs_sspl.png) |
+| **SSPL Box Plot (`124.84 dB` mean)** | **Velocity Box Plot (`31.7–71.3 m/s`)** | **Displacement Thickness Box Plot** |
+| ![SSPL Box Plot](05_EVIDENCE/VISUALIZATIONS/plot7_boxplot_sspl_original.png) | ![Velocity Box Plot](05_EVIDENCE/VISUALIZATIONS/plot8_boxplot_velocity_original.png) | ![Displacement Thickness Box Plot](05_EVIDENCE/VISUALIZATIONS/plot9_boxplot_displacement_thickness_original.png) |
 
 ---
 
-### Step 3: Data Quality Fault Injection & Reproducible Cleaning Pipeline
+### Step 3: Controlled Fault Injection & Reproducible Data Cleaning
+In [`Airfoil_Data_Quality_Audit.ows`](03_ORANGE_WORKFLOW/Airfoil_Data_Quality_Audit.ows) ([`prepare_data_quality_demo.py`](07_SCRIPTS_AND_UTILITIES/prepare_data_quality_demo.py), `seed = 42`):
+* **Faults Injected into Isolated Copy (`1,513` rows):** `15` missing `free-stream-velocity` values (`~1%`), `10` exact duplicate records (`1,503 -> 1,513`), and `3` `10x` sensor-shift outliers (`713.0 m/s`, exceeding the IQR upper fence `118.85 m/s` and ultrasonic speeds at sea level).
+* **Cleaning Recovery (`1,503` rows):** Deduplicated (`-10` rows), restored `3` `713.0 -> 71.3 m/s` sensor readings from audit records, and imputed the `15` missing velocities using median `39.6 m/s`. Full comparison metrics are saved in [`data_quality_comparison.xlsx`](02_DATA/DATA_AUDIT/data_quality_comparison.xlsx).
 
-Because the raw NASA dataset (`1,503 x 6`) contains zero missing values or corruptions, an isolated fault-demonstration workflow ([`03_ORANGE_WORKFLOW/Airfoil_Data_Quality_Audit.ows`](03_ORANGE_WORKFLOW/Airfoil_Data_Quality_Audit.ows)) was created via [`07_SCRIPTS_AND_UTILITIES/prepare_data_quality_demo.py`](07_SCRIPTS_AND_UTILITIES/prepare_data_quality_demo.py) (`seed = 42`):
+![Orange Data Quality Audit Canvas](05_EVIDENCE/QUALITY_CHECKS/orange_data_quality_canvas.png)
 
-* **Injected Corrupted Dataset ([`airfoil_modified_corrupted.csv`](02_DATA/MODIFIED_CORRUPTED/airfoil_modified_corrupted.csv), `1,513` rows):**
-  1. `15` missing values (`~1%`) in `free-stream-velocity`
-  2. `10` exact duplicate records (`1,503 -> 1,513` rows)
-  3. `3` severe 10x decimal-shift sensor outliers (`713.0 m/s`, far above IQR upper fence `118.85 m/s` and ultrasonic speeds at sea level)
-* **Restored Cleaned Dataset ([`airfoil_cleaned.csv`](02_DATA/CLEANED/airfoil_cleaned.csv), `1,503` rows):**
-  * Deduplicated (`-10` rows), restored the `3` decimal-shift sensor errors (`713.0 -> 71.3 m/s`), and median-imputed the `15` missing values (`39.6 m/s`). Compare full before/after diagnostics in [`data_quality_comparison.xlsx`](02_DATA/DATA_AUDIT/data_quality_comparison.xlsx).
-
-![Orange Data Quality Workflow](05_EVIDENCE/QUALITY_CHECKS/orange_data_quality_canvas.png)
-
-| Corrupted Box Plot (`Max = 713.0 m/s`) | Cleaned Box Plot (`Max = 71.3 m/s`) |
-|---|---|
-| ![Corrupted Box Plot](05_EVIDENCE/QUALITY_CHECKS/orange_boxplot_velocity_corrupted.png) | ![Cleaned Box Plot](05_EVIDENCE/QUALITY_CHECKS/orange_boxplot_velocity_cleaned.png) |
+| Corrupted Stats (`1,513` rows, `Max = 713.0`) | Corrupted Velocity Box Plot | Cleaned Velocity Box Plot (`Max = 71.3`) |
+|---|---|---|
+| ![Corrupted Stats](05_EVIDENCE/QUALITY_CHECKS/orange_column_stats_corrupted.png) | ![Corrupted Box Plot](05_EVIDENCE/QUALITY_CHECKS/orange_boxplot_velocity_corrupted.png) | ![Cleaned Box Plot](05_EVIDENCE/QUALITY_CHECKS/orange_boxplot_velocity_cleaned.png) |
 
 ---
 
-### Step 4: Complete No-Code Orange ML Pipeline Architecture
+### Step 4 & Step 5: Preprocessing, Regression Model Configuration & 10-Fold CV Comparison
+Inside [`Airfoil_DSAI_Complete_Workflow.ows`](03_ORANGE_WORKFLOW/Airfoil_DSAI_Complete_Workflow.ows) (`10-fold CV`, `random_state = 42`, fold-safe Z-score `NormalizeBySD` preprocessor):
 
-The master visual ML canvas ([`03_ORANGE_WORKFLOW/Airfoil_DSAI_Complete_Workflow.ows`](03_ORANGE_WORKFLOW/Airfoil_DSAI_Complete_Workflow.ows) and portable copy [`09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows`](09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows)) integrates **26 widgets and 33 links** with **zero widget errors**:
-
-![Complete Orange ML Workflow Canvas](05_EVIDENCE/ORANGE_WORKFLOW/orange_complete_workflow_canvas.png)
-
-* **Leakage Prevention Highlight:** Feature standardization (`Normalize Features` -> `NormalizeBySD`, leaving target `scaled-sound-pressure` unchanged with `max |dY| = 0.0`) is wired into the `Preprocessor` port of `Test and Score`, ensuring scaling parameters are computed strictly per training fold inside 10-fold CV.
-
-![Preprocess Normalize Configuration](05_EVIDENCE/MODELS/orange_preprocess_normalize.png)
-
----
-
-### Step 5: Model Development, Fold-Safe Preprocessing & 10-Fold CV Comparison
-
-Three regression paradigms were evaluated using **10-fold Cross-Validation** (`random_state = 42`) inside Orange's `Test and Score` widget ([`model_comparison_results.csv`](04_ANALYSIS/MODEL_COMPARISON/model_comparison_results.csv)):
-
-| Model | Configuration | MSE | RMSE (dB) | MAE (dB) | MAPE (%) | $R^2$ | Train Time (s) |
+| Model | Hyperparameter Configuration | MSE | RMSE (dB) | MAE (dB) | MAPE (%) | $R^2$ | Train (s) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **Random Forest (100 Trees)** | `100` trees, `min_samples_split=5`, `random_state=0`, fold-safe Z-score | **3.6839** | **1.9194** | **1.3863** | **1.1150** | **0.9225** | 5.553 |
-| **SVM (RBF Kernel)** | `epsilon-SVR`, `C=100.0`, `epsilon=0.10`, `gamma=0.50`, unlimited iterations | 5.6776 | 2.3828 | 1.5969 | 1.2761 | 0.8806 | 6.189 |
-| **Linear Regression (OLS)** | Ordinary Least Squares (no regularization), fit intercept, fold-safe Z-score | 23.3628 | 4.8335 | 3.7524 | 3.0142 | 0.5088 | **0.082** |
+| **Random Forest (100 Trees)** | `100` trees, `min_samples_split=5`, `random_state=0`, unlimited depth | **3.6839** | **1.9194** | **1.3863** | **1.1150** | **0.9225** | 5.553 |
+| **SVM (RBF Kernel)** | `epsilon-SVR`, `C=100.0`, `epsilon=0.10`, `gamma=0.50`, `tol=0.001`, unlimited iter | 5.6776 | 2.3828 | 1.5969 | 1.2761 | 0.8806 | 6.189 |
+| **Linear Regression (OLS)** | Ordinary Least Squares (no regularization), fit intercept | 23.3628 | 4.8335 | 3.7524 | 3.0142 | 0.5088 | **0.082** |
 
-> **Important Orange Engineering Finding:** Orange's default `OWSVM` widget enables `limit_iter=True` (`max_iter=100`), which severely underfits aerodynamic data (`RMSE = 8.1034 dB`, $R^2 = -0.3807$). Disabling the iteration cap and tuning `C=100, gamma=0.5` raised RBF-SVR performance to $R^2 = 0.8806$.
+> **Critical Debugging Discovery in Orange `OWSVM`:** Default `OWSVM` leaves `limit_iter=True` (`max_iter=100`), causing premature non-convergence (`RMSE = 8.1034 dB`, $R^2 = -0.3807$). Disabling the iteration limit and setting `C=100, gamma=0.5` unlocked `RMSE = 2.3828 dB`, $R^2 = 0.8806$.
 
-| Orange Test & Score (10-Fold CV) | Model Comparison Chart | OLS Coefficients Table |
+| Orange Preprocess Normalize | Test & Score (10-Fold CV) | Model Comparison Chart |
 |---|---|---|
-| ![Orange Test & Score](05_EVIDENCE/MODELS/orange_test_and_score_main.png) | ![Model Comparison Chart](05_EVIDENCE/MODELS/model_comparison_chart.png) | ![OLS Coefficients](05_EVIDENCE/MODELS/orange_lr_coefficients_table.png) |
+| ![Preprocess Normalize](05_EVIDENCE/MODELS/orange_preprocess_normalize.png) | ![Test and Score Main](05_EVIDENCE/MODELS/orange_test_and_score_main.png) | ![Model Comparison Chart](05_EVIDENCE/MODELS/model_comparison_chart.png) |
+| **OLS Config** | **Random Forest Config** | **SVM (RBF) Config** |
+| ![Linear Regression Config](05_EVIDENCE/MODELS/orange_linear_regression_config.png) | ![Random Forest Config](05_EVIDENCE/MODELS/orange_random_forest_config.png) | ![SVM Config](05_EVIDENCE/MODELS/orange_svm_config.png) |
+
+<details>
+<summary><strong>Expand Verified OLS Linear Regression Equation & Exact Orange Coefficients</strong></summary>
+
+From [`linear_regression_coefficients.csv`](04_ANALYSIS/MODEL_COMPARISON/linear_regression_coefficients.csv) and `orange_lr_coefficients_table.png`:
+
+```text
+SSPL (dB) = 132.83380578
+            - 0.00128221 * frequency (Hz)
+            - 0.42191171 * attack-angle (deg)
+            - 35.68800123 * chord-length (m)
+            + 0.09985404 * free-stream-velocity (m/s)
+            - 147.30051878 * suction-side-displacement-thickness (m)
+```
+
+![Orange OLS Coefficients Table](05_EVIDENCE/MODELS/orange_lr_coefficients_table.png)
+
+</details>
 
 ---
 
 ### Step 6: Controlled Hyperparameter Experiment (Random Forest Tree Count)
-
-Holding dataset splits (`10-fold CV`), random seeds (`random_state=0`), node split constraints (`min_samples_split=5`), and preprocessing constant while varying only `n_estimators` (`50`, `100`, `200`) ([`random_forest_experiment.csv`](04_ANALYSIS/CONTROLLED_EXPERIMENT/random_forest_experiment.csv)):
+Holding dataset (`1,503` rows), 10-fold CV split seed (`42`), learner seed (`0`), `min_samples_split=5`, and fold-safe standardization fixed while varying **only tree count** ([`random_forest_experiment.csv`](04_ANALYSIS/CONTROLLED_EXPERIMENT/random_forest_experiment.csv)):
 
 | Experiment | Trees | MSE | RMSE (dB) | MAE (dB) | MAPE (%) | $R^2$ | Train Time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **RF-1** | 50 | 3.6898 | 1.9209 | 1.3862 | 1.1155 | 0.9224 | 2.497 |
 | **RF-2** | 100 | 3.6839 | 1.9194 | 1.3863 | 1.1150 | 0.9225 | 5.213 |
 | **RF-3** | 200 | **3.6478** | **1.9099** | **1.3810** | **1.1107** | **0.9233** | 10.254 |
-
-* **Finding:** Doubling trees from `50 -> 100 -> 200` yields diminishing variance-reduction returns (`0.0110 dB` RMSE reduction total from `50` to `200`) while training latency scales linearly (`2.497 s -> 10.254 s`, a `4.11x` cost increase). `RF-100` (`R^2 = 0.9225`) balances predictive stability and runtime cleanly.
 
 | Controlled Experiment in Orange | Accuracy vs Latency Trade-off Chart |
 |---|---|
@@ -155,72 +208,90 @@ Holding dataset splits (`10-fold CV`), random seeds (`random_state=0`), node spl
 ---
 
 ### Step 7: Out-of-Fold Predictions & Residual Error Diagnostics
+* **Summary ([`residual_analysis_summary.txt`](04_ANALYSIS/VALIDATION/residual_analysis_summary.txt)):** Mean bias `-0.090218 dB`, Median `+0.030656 dB`, SD `1.917876 dB`, `78.78%` within `+/- 2.0 dB`, `97.80%` within `+/- 5.0 dB`.
+* **Leakage Audit (`Predictions` vs `Test & Score`):** Full-fit `Predictions` outputs optimistic `RMSE = 1.028 dB`, $R^2 = 0.978$, proving why out-of-fold CV (`RMSE = 1.919 dB`, $R^2 = 0.923$) must be used for model selection.
 
-Wiring `Test and Score` predictions into Orange's `Formula` (`Residual = Actual - Pred`) and visualization widgets ([`cv_predictions_and_residuals.csv`](04_ANALYSIS/VALIDATION/cv_predictions_and_residuals.csv), [`residual_analysis_summary.txt`](04_ANALYSIS/VALIDATION/residual_analysis_summary.txt)):
-
-* **Mean CV Residual (Bias):** `-0.090218 dB` (`SD = 1.917876 dB`, `Median = +0.030656 dB`)
-* **Accuracy Tolerance Bands:**
-  * `1,184 / 1,503` (**`78.78%`**) within `+/- 2.0 dB`
-  * `1,470 / 1,503` (**`97.80%`**) within `+/- 5.0 dB`
-* **Largest Residual Case:** Row `1029` (`1250 Hz`, `22.2 deg` AoA, `0.0254 m` chord, `71.3 m/s` velocity): actual `140.987 dB` vs predicted `128.375 dB` (`+12.612 dB` error in steep-angle sparse stall regime).
-* **Full-Fit vs CV Leakage Check:** Orange's `Predictions` widget evaluated on training data outputs `RMSE = 1.028 dB`, $R^2 = 0.978$, demonstrating why out-of-fold CV (`RMSE = 1.919 dB`, $R^2 = 0.923$) must be used to avoid optimistic bias.
-
-| Actual vs CV Predicted | CV Residuals vs Actual | Residual Distribution | Predictions Widget Check |
+| Actual vs CV Predicted | CV Residuals vs Actual | Residual Histogram | Orange Predictions Widget |
 |---|---|---|---|
-| ![Actual vs Predicted](05_EVIDENCE/VISUALIZATIONS/plot10_actual_vs_cv_predicted.png) | ![Residuals vs Actual](05_EVIDENCE/VISUALIZATIONS/plot11_cv_residuals_vs_actual.png) | ![Residual Histogram](05_EVIDENCE/VISUALIZATIONS/plot12_cv_residuals_distribution.png) | ![Orange Predictions Widget](05_EVIDENCE/MODELS/orange_predictions_widget.png) |
+| ![Actual vs Predicted](05_EVIDENCE/VISUALIZATIONS/plot10_actual_vs_cv_predicted.png) | ![Residuals vs Actual](05_EVIDENCE/VISUALIZATIONS/plot11_cv_residuals_vs_actual.png) | ![Residual Histogram](05_EVIDENCE/VISUALIZATIONS/plot12_cv_residuals_distribution.png) | ![Predictions Widget](05_EVIDENCE/MODELS/orange_predictions_widget.png) |
+
+<details>
+<summary><strong>Expand Top 5 Largest Absolute CV Residual Observations (Sparse High-Angle Stall Regimes)</strong></summary>
+
+| Row | Frequency (Hz) | Attack Angle (deg) | Chord (m) | Velocity (m/s) | Actual SSPL (dB) | CV Pred (dB) | Residual (dB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1029** | 1250.0 | 22.2 | 0.0254 | 71.3 | 140.987 | 128.375 | `+12.612` |
+| **1028** | 630.0 | 17.4 | 0.0254 | 31.7 | 136.886 | 126.622 | `+10.264` |
+| **1030** | 630.0 | 22.2 | 0.0254 | 39.6 | 137.026 | 128.150 | `+8.876` |
+| **275** | 630.0 | 22.2 | 0.0254 | 71.3 | 120.657 | 128.992 | `-8.335` |
+| **124** | 1000.0 | 17.4 | 0.0254 | 39.6 | 138.274 | 129.994 | `+8.280` |
+
+</details>
 
 ---
 
-### Step 8: Clean Reports, Viva Preparation & Portable Submission Testing
+## 5. Prompt Specifications, Scripts & Data Dictionary
 
-All deliverables were compiled and independently verified via automated Orange Canvas GUI reopen testing (`package_and_qa.py`):
+All assignment specifications, original master directives, sanitized user prompts, and full Python automation/QA scripts are included for 100% transparency:
 
-* **Final Clean Technical Report (PDF):** [`06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report.pdf`](06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report.pdf) & [`09_FINAL_SUBMISSION/Airfoil_Self_Noise_DSAI_Report.pdf`](09_FINAL_SUBMISSION/Airfoil_Self_Noise_DSAI_Report.pdf) (`12` pages: `1` Cover + `9` Main + `2` References/Contributions/AI Declaration)
-* **Editable Word Report (`.docx`, with direct Page 1 workflow links):** [`06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report_Final.docx`](06_REPORT/Airfoil_Self_Noise_DSAI_Project_Report_Final.docx)
-* **Viva & Workflow Demo Preparation Guide:** [`08_VIVA_PREPARATION/Airfoil_Project_Viva_Guide.pdf`](08_VIVA_PREPARATION/Airfoil_Project_Viva_Guide.pdf) (`28` Q&As grounded in empirical metrics)
-* **Automated Packaging & Isolated `.ows` Reopen Verification:** [`07_SCRIPTS_AND_UTILITIES/package_and_qa.py`](07_SCRIPTS_AND_UTILITIES/package_and_qa.py) -> verified `26` nodes, `33` links, `0` errors after ZIP extraction.
+### Prompt & Specification Files ([`00_PROMPTS_AND_SPECIFICATION/`](00_PROMPTS_AND_SPECIFICATION/))
+* [`DSAI_Lifelong_Learning_Assignment_updated.pdf`](00_PROMPTS_AND_SPECIFICATION/DSAI_Lifelong_Learning_Assignment_updated.pdf) — Authoritative course assignment rubric PDF (`2` pages).
+* [`USER_MASTER_DIRECTIVE_AND_PROMPTS.md`](00_PROMPTS_AND_SPECIFICATION/USER_MASTER_DIRECTIVE_AND_PROMPTS.md) — Complete Master Autonomous Engineering Project Directive and session prompts (sanitized of all credentials).
+* [`WORKFLOW_EXECUTION_SEQUENCE.md`](00_PROMPTS_AND_SPECIFICATION/WORKFLOW_EXECUTION_SEQUENCE.md) — Ordered mapping from engineering phase -> script -> Orange widget -> verified output.
+
+### Automation & Verification Scripts ([`07_SCRIPTS_AND_UTILITIES/`](07_SCRIPTS_AND_UTILITIES/))
+1. [`convert_dat_to_csv.py`](07_SCRIPTS_AND_UTILITIES/convert_dat_to_csv.py) — Deterministic `.dat -> CSV` converter & validator
+2. [`build_tracking_and_dict.py`](07_SCRIPTS_AND_UTILITIES/build_tracking_and_dict.py) — UCI API audit, compliance matrix & data dictionary builder
+3. [`run_orange_eda.py`](07_SCRIPTS_AND_UTILITIES/run_orange_eda.py) — Orange Canvas EDA construction & plot screenshot capture
+4. [`prepare_data_quality_demo.py`](07_SCRIPTS_AND_UTILITIES/prepare_data_quality_demo.py) — Reproducible `seed=42` fault injection & cleaning
+5. [`run_orange_quality_demo.py`](07_SCRIPTS_AND_UTILITIES/run_orange_quality_demo.py) — Orange Canvas QC workflow & screenshot capture
+6. [`run_orange_complete_workflow.py`](07_SCRIPTS_AND_UTILITIES/run_orange_complete_workflow.py) — Full 26-widget, 33-link Orange pipeline & CV execution
+7. [`polish_canvas_and_charts.py`](07_SCRIPTS_AND_UTILITIES/polish_canvas_and_charts.py) — High-resolution comparison charts & canvas export
+8. [`generate_reports.py`](07_SCRIPTS_AND_UTILITIES/generate_reports.py) — Clean 12-page PDF, Word DOCX (with Page 1 links), & Viva Guide PDF builder
+9. [`package_and_qa.py`](07_SCRIPTS_AND_UTILITIES/package_and_qa.py) — Portable `.ows` ZIP packager & isolated Orange Canvas reopen QA runner
 
 ---
 
-## 3. Repository Structure & Direct File Links
+## 6. Complete Repository Directory & Direct Links
 
-| Folder / Deliverable | Purpose | Direct Link |
+| Folder / File | Contents Summary | Direct Link |
 |---|---|---|
-| **Improved Complete Project ZIP** | Unified archive with all code, data, UCI zip, workflows, images, PDFs & Word DOC | [`PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip`](PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip) |
-| **Submission ZIP Archive** | Tested portable assignment bundle (`4.44 MB`, verified clean `.ows` reopen) | [`09_FINAL_SUBMISSION/Airfoil_Self_Noise_DSAI_Final_Submission.zip`](09_FINAL_SUBMISSION/Airfoil_Self_Noise_DSAI_Final_Submission.zip) |
-| **Portable Orange Workflow** | Cross-platform `.ows` using relative `Dataset/airfoil_original.csv` (`26` nodes, `33` links) | [`09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows`](09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows) |
-| **Master & Checkpoint `.ows` Files** | Main, EDA checkpoint, and Data Quality audit Orange workflows | [`03_ORANGE_WORKFLOW/`](03_ORANGE_WORKFLOW/) |
-| **Datasets & Audit Logs** | Original UCI `.zip`, read-only `.dat`, converted/corrupted/cleaned `.csv`, dictionaries & SHA-256 | [`02_DATA/`](02_DATA/) |
-| **Model Metrics & Residuals** | 10-fold CV results CSV, OLS weights CSV, RF experiment CSV, residual summary | [`04_ANALYSIS/`](04_ANALYSIS/) |
-| **Orange Visual Evidence** | `25` genuine screenshots & plots across workflows, EDA, models & QC | [`05_EVIDENCE/`](05_EVIDENCE/) |
-| **Final Technical Reports** | Clean submission PDF (`12` pages), Word `.docx`, and HTML source | [`06_REPORT/`](06_REPORT/) |
-| **Automation & QA Scripts** | Reproducible Orange Canvas execution, conversion, reporting & QA scripts (`9` scripts) | [`07_SCRIPTS_AND_UTILITIES/`](07_SCRIPTS_AND_UTILITIES/) |
-| **Viva Preparation Guide** | Viva Q&A guide PDF & HTML | [`08_VIVA_PREPARATION/`](08_VIVA_PREPARATION/) |
-| **Project Management & QA** | Compliance Matrix XLSX, Final QA Report XLSX & Progress Ledger CSV | [`01_PROJECT_MANAGEMENT/`](01_PROJECT_MANAGEMENT/) |
+| **Full Project ZIP** | **All folders (`00`–`09`), code, data, UCI zip, prompts, `.ows`, images, PDF, DOCX & ZIP** | [`PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip`](PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip) |
+| **`00_PROMPTS_AND_SPECIFICATION/`** | Assignment rubric PDF, master prompts & execution map | [`00_PROMPTS_AND_SPECIFICATION/`](00_PROMPTS_AND_SPECIFICATION/) |
+| **`01_PROJECT_MANAGEMENT/`** | Compliance Matrix XLSX, Final QA Report XLSX & Progress Ledger CSV | [`01_PROJECT_MANAGEMENT/`](01_PROJECT_MANAGEMENT/) |
+| **`02_DATA/`** | Original UCI `.zip` & `.dat`, converted `.csv`, corrupted/cleaned `.csv`, dictionaries & SHA-256 | [`02_DATA/`](02_DATA/) |
+| **`03_ORANGE_WORKFLOW/`** | Master Orange workflow (`26` widgets), EDA & Data Quality `.ows` files | [`03_ORANGE_WORKFLOW/`](03_ORANGE_WORKFLOW/) |
+| **`04_ANALYSIS/`** | CV comparison CSV, OLS weights, RF tree experiment, residuals & charts | [`04_ANALYSIS/`](04_ANALYSIS/) |
+| **`05_EVIDENCE/`** | Orange UI screenshots, exploratory/residual plots, QC captures & Report PDF previews | [`05_EVIDENCE/`](05_EVIDENCE/) |
+| **`06_REPORT/`** | Clean submission PDF (`12` pages), Word `.docx` (bigger Page 1 links) & HTML | [`06_REPORT/`](06_REPORT/) |
+| **`07_SCRIPTS_AND_UTILITIES/`** | All `9` reproducible Python execution, charting, reporting & QA scripts | [`07_SCRIPTS_AND_UTILITIES/`](07_SCRIPTS_AND_UTILITIES/) |
+| **`08_VIVA_PREPARATION/`** | Viva Questions & Live Demo Guide PDF/HTML (`28` grounded Q&As) | [`08_VIVA_PREPARATION/`](08_VIVA_PREPARATION/) |
+| **`09_FINAL_SUBMISSION/`** | Portable submission ZIP (`4.44 MB`), portable `.ows` & self-contained dataset | [`09_FINAL_SUBMISSION/`](09_FINAL_SUBMISSION/) |
 
 ---
 
-## 4. How to Open, Run & Test Locally in Orange Data Mining
+## 7. How to Open, Run & Test Locally in Orange Data Mining
 
-1. Clone this repository **or** download and extract [`PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip`](PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip).
-2. Open **Orange Data Mining** (`v3.41.0` or compatible 3.x release).
-3. Click **`File -> Open...`** and open **`09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows`** (ensure the sibling `09_FINAL_SUBMISSION/Dataset/` folder stays next to the `.ows` file).
-4. Orange automatically loads `Dataset/airfoil_original.csv` (`1,503` instances), computes fold-safe `Normalize Features`, trains `Linear Regression`, `Random Forest (100)`, `SVM (RBF)`, and `RF-50 / 100 / 200`, and updates `Test and Score` and all residual plots live.
-5. To reproduce reports, charts, and ZIP QA checks via Python inside an Orange Python environment:
+1. **Download or Clone:** Clone this repository or download [`PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip`](PROJECT_16_Airfoil_Self_Noise_Complete_ML_Archive.zip) and extract it locally.
+2. **Launch Orange Data Mining:** Open Orange Data Mining (`v3.41.0` or compatible `3.x` desktop build).
+3. **Load Portable Workflow:** Click **`File -> Open...`** and select [`09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows`](09_FINAL_SUBMISSION/Airfoil_DSAI_Complete_Workflow.ows).
+   * Keep the sibling [`09_FINAL_SUBMISSION/Dataset/`](09_FINAL_SUBMISSION/Dataset/) directory in the same folder—Orange resolves `Dataset/airfoil_original.csv` (`1,503` observations) automatically via workflow `basedir`.
+4. **Inspect Results Live:** Double-click `Test and Score (10-Fold CV)`, `Test and Score (RF Experiment)`, `Linear Regression`, or `Scatter Plot` widgets to verify live metrics and residual charts interactively.
+5. **Re-run End-to-End Automated QA (Optional):**
    ```bash
    python 07_SCRIPTS_AND_UTILITIES/package_and_qa.py
    ```
 
 ---
 
-## 5. Technical Boundaries & Responsible AI Governance
+## 8. Technical Boundaries & Responsible AI Governance
 
-* **Empirical Scope Honesty:** This study models **wind-tunnel NACA 0012 experimental regression** from `1,503` observations (`4` velocities `31.7-71.3 m/s`, `6` chords `0.0254-0.3048 m`). It does **not** perform CFD, structural analysis, flight testing, or full-aircraft noise certification.
-* **Domain Boundaries & Safety:** Predictions outside the NACA 0012 envelope (cambered airfoils, transonic Mach regimes, full 3D swept wings) must trigger out-of-distribution warnings rather than blind deployment.
+* **Empirical Boundaries:** This study models regression strictly on `1,503` NACA 0012 experimental tests (`31.7–71.3 m/s`, `0.0254–0.3048 m`). It does **not** perform Computational Fluid Dynamics (CFD), flight testing, structural modeling, or full-aircraft noise certification.
+* **Responsible Deployment Controls:** Operational tools using these models should enforce input domain convex-hull checks, flag sparse stall-regime extrapolations (where high-angle errors reached `12.6 dB`), maintain SHA-256 dataset provenance, and mandate independent physical wind-tunnel testing before engineering sign-off.
 
 ---
 
-## 6. References
+## 9. References
 
 1. Brooks, T., Pope, D., & Marcolini, M. (1989). *Airfoil Self-Noise* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5VW2C
 2. Brooks, T. F., Pope, D. S., & Marcolini, M. A. (1989). *Airfoil Self-Noise and Prediction*. NASA Reference Publication 1218, NASA Langley Research Center.
@@ -229,8 +300,13 @@ All deliverables were compiled and independently verified via automated Orange C
 
 ---
 
-## 7. Author & License
+## 10. Author & License
 
-* **Author:** **Mr. Elonikhil** (`@batturamesh7771-sketch`)
-* **Project Contributors (DSAI Team — Course 26CSE1001T):** BATTU NIKHIL VARMA (`RA2611019010142`), Abhinit Aditya Tiwari (`RA2611019010145`), Harsh Adidravidar (`RA2611019010161`)
-* **License:** Released under the [**MIT License**](LICENSE). See [`LICENSE`](LICENSE) for full terms.
+<div align="center">
+
+**Author:** **Mr. Elonikhil** ([`@batturamesh7771-sketch`](https://github.com/batturamesh7771-sketch))  
+**DSAI Project Team (`26CSE1001T`):** BATTU NIKHIL VARMA (`RA2611019010142`) &bull; Abhinit Aditya Tiwari (`RA2611019010145`) &bull; Harsh Adidravidar (`RA2611019010161`)
+
+Licensed under the [**MIT License**](LICENSE) &mdash; Copyright &copy; 2026 **Mr. Elonikhil**
+
+</div>
