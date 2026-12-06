@@ -1,0 +1,9 @@
+<style>
+                       th { text-align: right; vertical-align: top; }
+                       th, td { padding-top: 4px; line-height: 125%}
+                    </style><table><tr><th>Name: </th><td>airfoil_original</td></tr><tr><th>Size: </th><td>1503 rows, 6 columns</td></tr><tr><th>Features: </th><td>5 numeric</td></tr><tr><th>Targets: </th><td>numeric target variable</td></tr><tr><th>Missing data: </th><td>none</td></tr></table>
+<style>
+                       th { text-align: right; vertical-align: top; }
+                       th, td { padding-top: 4px; line-height: 125%}
+                    </style><table><tr><th>Name: </th><td>Iris flower dataset</td></tr><tr><th>Description: </th><td>Classical dataset with 150 instances of Iris setosa, Iris<br/>virginica and Iris versicolor.</td></tr><tr><th>Author: </th><td>Edgar Anderson, Ronald Fisher</td></tr><tr><th>Year: </th><td>1936</td></tr><tr><th>Reference: </th><td>R. A. Fisher (1936). "The use of multiple measurements in<br/>taxonomic problems". Annals of Eugenics. 7 (2): 179–188.<br/>doi:10.1111/j.1469-1809.1936.tb02137.x</td></tr></table>
+1503

@@ -1,0 +1,36 @@
+EXPLORATORY CORRELATION AND GROUP SUMMARY (airfoil_original.csv, n=1503)
+======================================================================
+
+Pearson r with scaled-sound-pressure:
+frequency                             -0.3907
+attack-angle                          -0.1561
+chord-length                          -0.2362
+free-stream-velocity                   0.1251
+suction-side-displacement-thickness   -0.3127
+scaled-sound-pressure                  1.0000
+
+Spearman rho with scaled-sound-pressure:
+frequency                             -0.3408
+attack-angle                          -0.1408
+chord-length                          -0.2430
+free-stream-velocity                   0.1162
+suction-side-displacement-thickness   -0.2798
+scaled-sound-pressure                  1.0000
+
+SSPL by free-stream-velocity (m/s):
+                      count      mean     std      min      max
+free-stream-velocity                                           
+31.7                    281  124.2777  6.6341  107.147  139.226
+39.6                    480  123.6702  7.0758  103.380  138.274
+55.5                    277  125.6958  6.2956  109.951  137.233
+71.3                    465  125.8644  7.0101  106.582  140.987
+
+SSPL by chord-length (m):
+              count      mean     std      min      max
+chord-length                                           
+0.0254          278  127.0192  6.3756  109.951  140.987
+0.0508          237  126.3935  5.8831  108.185  136.941
+0.1016          263  125.9264  7.7175  104.204  140.158
+0.1524          271  122.9695  7.2857  103.380  136.023
+0.2286          266  124.0650  6.1864  109.638  139.918
+0.3048          188  121.9000  6.1360  106.111  131.755

@@ -1,0 +1,9 @@
+# Transient editor/application lock and swap files
+~$*
+*.swp
+*.swp.p
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

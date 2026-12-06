@@ -1,0 +1,29 @@
+issue_type,source_row_id_1based,corrupted_row_id_1based,column,original_value,corrupted_value,justification
+Problem A - Missing Value,69,69,free-stream-velocity,71.3,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,188,188,free-stream-velocity,39.6,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,347,347,free-stream-velocity,31.7,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,352,352,free-stream-velocity,31.7,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,392,392,free-stream-velocity,71.3,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,576,576,free-stream-velocity,39.6,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,629,629,free-stream-velocity,39.6,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,874,874,free-stream-velocity,71.3,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,1010,1010,free-stream-velocity,71.3,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,1015,1015,free-stream-velocity,71.3,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,1034,1034,free-stream-velocity,39.6,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,1047,1047,free-stream-velocity,31.7,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,1291,1291,free-stream-velocity,31.7,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,1298,1298,free-stream-velocity,71.3,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem A - Missing Value,1374,1374,free-stream-velocity,31.7,<MISSING>,Simulates 1% (~15/1503) missing tunnel velocity sensor telemetry (seed=42).
+Problem C - Extreme Outlier,369,369,free-stream-velocity,71.3,713.0,Simulates 10x decimal-point entry error exceeding IQR upper fence (118.85 m/s).
+Problem C - Extreme Outlier,397,397,free-stream-velocity,71.3,713.0,Simulates 10x decimal-point entry error exceeding IQR upper fence (118.85 m/s).
+Problem C - Extreme Outlier,636,636,free-stream-velocity,71.3,713.0,Simulates 10x decimal-point entry error exceeding IQR upper fence (118.85 m/s).
+Problem B - Exact Duplicate,191,1504,ALL_COLUMNS,2000|0|0.2286|71.3|0.00214345|128.244,2000|0|0.2286|71.3|0.00214345|128.244,Duplicate copy #1 appended from source row 191 to simulate repeated logging.
+Problem B - Exact Duplicate,193,1505,ALL_COLUMNS,3150|0|0.2286|71.3|0.00214345|127.834,3150|0|0.2286|71.3|0.00214345|127.834,Duplicate copy #2 appended from source row 193 to simulate repeated logging.
+Problem B - Exact Duplicate,401,1506,ALL_COLUMNS,2000|7.3|0.2286|71.3|0.0104404|122.708,2000|7.3|0.2286|71.3|0.0104404|122.708,Duplicate copy #3 appended from source row 401 to simulate repeated logging.
+Problem B - Exact Duplicate,575,1507,ALL_COLUMNS,1250|5.4|0.1524|39.6|0.00485029|127.117,1250|5.4|0.1524|39.6|0.00485029|127.117,Duplicate copy #4 appended from source row 575 to simulate repeated logging.
+Problem B - Exact Duplicate,712,1508,ALL_COLUMNS,315|12.6|0.1524|39.6|0.0584113|116.020,315|12.6|0.1524|39.6|0.0584113|116.020,Duplicate copy #5 appended from source row 712 to simulate repeated logging.
+Problem B - Exact Duplicate,849,1509,ALL_COLUMNS,1000|11.2|0.0508|71.3|0.014072|136.941,1000|11.2|0.0508|71.3|0.014072|136.941,Duplicate copy #6 appended from source row 849 to simulate repeated logging.
+Problem B - Exact Duplicate,1242,1510,ALL_COLUMNS,800|0|0.1016|71.3|0.00121072|126.805,800|0|0.1016|71.3|0.00121072|126.805,Duplicate copy #7 appended from source row 1242 to simulate repeated logging.
+Problem B - Exact Duplicate,1477,1511,ALL_COLUMNS,400|15.6|0.1016|71.3|0.0437259|134.058,400|15.6|0.1016|71.3|0.0437259|134.058,Duplicate copy #8 appended from source row 1477 to simulate repeated logging.
+Problem B - Exact Duplicate,1484,1512,ALL_COLUMNS,2000|15.6|0.1016|71.3|0.0437259|119.888,2000|15.6|0.1016|71.3|0.0437259|119.888,Duplicate copy #9 appended from source row 1484 to simulate repeated logging.
+Problem B - Exact Duplicate,1498,1513,ALL_COLUMNS,2000|15.6|0.1016|39.6|0.0528487|110.894,2000|15.6|0.1016|39.6|0.0528487|110.894,Duplicate copy #10 appended from source row 1498 to simulate repeated logging.

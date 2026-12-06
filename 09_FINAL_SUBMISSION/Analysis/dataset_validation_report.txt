@@ -1,0 +1,71 @@
+NASA AIRFOIL SELF-NOISE DATASET VALIDATION REPORT
+============================================================
+Original file: C:\Users\user\Documents\AEROSPACE_DSAI_AIRFOIL_PROJECT\02_DATA\ORIGINAL\airfoil_self_noise.dat
+Converted CSV: C:\Users\user\Documents\AEROSPACE_DSAI_AIRFOIL_PROJECT\02_DATA\CONVERTED\airfoil_original.csv
+File size (bytes): 59984 (58.58 KiB)
+SHA-256: 74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3
+
+STRUCTURAL & INTEGRITY CHECKS
+------------------------------------------------------------
+Total raw lines: 1503
+Blank lines: 0
+Valid observations parsed: 1503
+Column count per row: 6
+Malformed lines: 0
+Missing / NaN / Inf values: 0
+Exact duplicate rows (token level): 0
+Exact duplicate rows (numeric level): 0
+Duplicate 5-feature combinations: 0
+CSV round-trip verification: PASSED (1503 rows, 6 columns)
+
+COLUMN STATISTICS AND TYPE AUDIT
+------------------------------------------------------------
+[1] frequency (Hz) - Role: Feature
+    Count: 1503, Missing: 0, Unique values: 21, All integer-valued: True, Decimal token present: False
+    Min: 200, Q1: 800, Median: 1600, Mean: 2886.38, Q3: 4000, Max: 20000, StdDev: 3152.57
+    IQR: 3200, Lower Fence: -4000, Upper Fence: 8800
+    1.5*IQR Outliers -> Low: 0, High: 86, Total: 86
+    Unique values: [200.0, 250.0, 315.0, 400.0, 500.0, 630.0, 800.0, 1000.0, 1250.0, 1600.0, 2000.0, 2500.0, 3150.0, 4000.0, 5000.0, 6300.0, 8000.0, 10000.0, 12500.0, 16000.0, 20000.0]
+
+[2] attack-angle (degrees) - Role: Feature
+    Count: 1503, Missing: 0, Unique values: 27, All integer-valued: False, Decimal token present: True
+    Min: 0, Q1: 2, Median: 5.4, Mean: 6.7823, Q3: 9.9, Max: 22.2, StdDev: 5.91813
+    IQR: 7.9, Lower Fence: -9.85, Upper Fence: 21.75
+    1.5*IQR Outliers -> Low: 0, High: 30, Total: 30
+    Unique values: [0.0, 1.5, 2.0, 2.7, 3.0, 3.3, 4.0, 4.2, 4.8, 5.3, 5.4, 6.7, 7.2, 7.3, 8.4, 8.9, 9.5, 9.9, 11.2, 12.3, 12.6, 12.7, 15.4, 15.6, 17.4, 19.7, 22.2]
+
+[3] chord-length (m) - Role: Feature
+    Count: 1503, Missing: 0, Unique values: 6, All integer-valued: False, Decimal token present: True
+    Min: 0.0254, Q1: 0.0508, Median: 0.1016, Mean: 0.136548, Q3: 0.2286, Max: 0.3048, StdDev: 0.0935407
+    IQR: 0.1778, Lower Fence: -0.2159, Upper Fence: 0.4953
+    1.5*IQR Outliers -> Low: 0, High: 0, Total: 0
+    Unique values: [0.0254, 0.0508, 0.1016, 0.1524, 0.2286, 0.3048]
+
+[4] free-stream-velocity (m/s) - Role: Feature
+    Count: 1503, Missing: 0, Unique values: 4, All integer-valued: False, Decimal token present: True
+    Min: 31.7, Q1: 39.6, Median: 39.6, Mean: 50.8607, Q3: 71.3, Max: 71.3, StdDev: 15.5728
+    IQR: 31.7, Lower Fence: -7.95, Upper Fence: 118.85
+    1.5*IQR Outliers -> Low: 0, High: 0, Total: 0
+    Unique values: [31.7, 39.6, 55.5, 71.3]
+
+[5] suction-side-displacement-thickness (m) - Role: Feature
+    Count: 1503, Missing: 0, Unique values: 105, All integer-valued: False, Decimal token present: True
+    Min: 0.000400682, Q1: 0.00253511, Median: 0.00495741, Mean: 0.0111399, Q3: 0.0155759, Max: 0.0584113, StdDev: 0.0131502
+    IQR: 0.0130408, Lower Fence: -0.0170261, Upper Fence: 0.0351371
+    1.5*IQR Outliers -> Low: 0, High: 124, Total: 124
+
+[6] scaled-sound-pressure (dB) - Role: Target
+    Count: 1503, Missing: 0, Unique values: 1456, All integer-valued: False, Decimal token present: True
+    Min: 103.38, Q1: 120.191, Median: 125.721, Mean: 124.836, Q3: 129.995, Max: 140.987, StdDev: 6.89866
+    IQR: 9.8045, Lower Fence: 105.484, Upper Fence: 144.702
+    1.5*IQR Outliers -> Low: 4, High: 0, Total: 4
+
+SPECIAL AUDIT NOTE: ATTACK-ANGLE METADATA VS OBSERVED VALUES
+------------------------------------------------------------
+Unique attack-angle values (27): [0.0, 1.5, 2.0, 2.7, 3.0, 3.3, 4.0, 4.2, 4.8, 5.3, 5.4, 6.7, 7.2, 7.3, 8.4, 8.9, 9.5, 9.9, 11.2, 12.3, 12.6, 12.7, 15.4, 15.6, 17.4, 19.7, 22.2]
+Non-integer attack-angle values (23): [1.5, 2.7, 3.3, 4.2, 4.8, 5.3, 5.4, 6.7, 7.2, 7.3, 8.4, 8.9, 9.5, 9.9, 11.2, 12.3, 12.6, 12.7, 15.4, 15.6, 17.4, 19.7, 22.2]
+Finding: UCI repository metadata (https://archive.ics.uci.edu/api/dataset?id=291)
+erroneously lists attack-angle as type 'Binary', whereas the actual experimental file
+contains 27 distinct continuous measurements spanning 0.0 to 22.2 degrees,
+including 23 fractional decimal angles: [1.5, 2.7, 3.3, 4.2, 4.8, 5.3, 5.4, 6.7, 7.2, 7.3, 8.4, 8.9, 9.5, 9.9, 11.2, 12.3, 12.6, 12.7, 15.4, 15.6, 17.4, 19.7, 22.2].
+Therefore, attack-angle MUST be preserved as a Continuous numeric variable in degrees in Orange.

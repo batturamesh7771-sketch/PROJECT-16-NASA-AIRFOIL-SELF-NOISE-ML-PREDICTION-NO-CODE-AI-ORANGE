@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NASA Airfoil Self-Noise — Viva Preparation &amp; Live Demo Guide</title>
+<style>
+@page { size: A4; margin: 14mm 15mm; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.4pt; line-height: 1.4; color: #1e293b; }
+h1 { color: #0f172a; font-size: 17pt; border-bottom: 2pt solid #1e3a5f; padding-bottom: 6px; margin-bottom: 4px; }
+.sub { color: #475569; font-style: italic; margin-bottom: 12px; font-size: 10pt; }
+h2 { color: #1e3a5f; font-size: 12.5pt; border-bottom: 1pt solid #cbd5e1; padding-bottom: 3px; margin-top: 14px; page-break-after: avoid; }
+.qa { margin: 6px 0; padding: 6px 10px; background: #f8fafc; border-left: 3pt solid #1e3a5f; page-break-inside: avoid; }
+.qa h4 { margin: 0 0 2px 0; color: #0f4c81; font-size: 9.6pt; }
+.qa p { margin: 0; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 8.8pt; page-break-inside: avoid; }
+th { background: #1e3a5f; color: #fff; padding: 5px 7px; text-align: left; }
+td { border: 0.5pt solid #cbd5e1; padding: 5px 7px; vertical-align: top; }
+.box { background: #eff6ff; border: 1pt solid #93c5fd; padding: 8px 10px; margin: 8px 0; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>NASA Airfoil Self-Noise — Academic Viva &amp; Live Demonstration Guide</h1>
+<div class="sub">Course: 26CSE1001T (DSAI) | Orange Data Mining 3.41.0 | Verified Project Metrics &amp; Workflow Script</div>
+
+<div class="box">
+  <strong>Quick-Reference Verified Metrics (Must Match Live Orange Demo):</strong><br>
+  &bull; Dataset: UCI ID 291, <strong>1,503</strong> rows &times; <strong>6</strong> numeric columns, 0 missing, 0 duplicates (SHA-256 verified).<br>
+  &bull; 10-Fold CV Model Comparison: <strong>Random Forest (100 Trees)</strong> RMSE = <strong>1.919 dB</strong>, MAE = <strong>1.386 dB</strong>, R&sup2; = <strong>0.923</strong> | <strong>SVM (RBF, C=100, &gamma;=0.5)</strong> RMSE = <strong>2.383 dB</strong>, MAE = <strong>1.597 dB</strong>, R&sup2; = <strong>0.881</strong> | <strong>Linear Regression (OLS)</strong> RMSE = <strong>4.834 dB</strong>, MAE = <strong>3.752 dB</strong>, R&sup2; = <strong>0.509</strong>.<br>
+  &bull; Controlled Experiment (RF Trees): <strong>50 trees</strong> (RMSE 1.921, R&sup2; 0.922, 2.50 s) &rarr; <strong>100 trees</strong> (RMSE 1.919, R&sup2; 0.923, 5.21 s) &rarr; <strong>200 trees</strong> (RMSE 1.910, R&sup2; 0.923, 10.25 s).<br>
+  &bull; Residual Summary (RF-100 CV): Mean bias &minus;0.090 dB; 78.78% within &plusmn;2 dB; 97.80% within &plusmn;5 dB; largest error +12.612 dB (Row 1029, 22.2&deg; AoA, 0.0254 m chord).
+</div>
+
+<h2>Part A — Live Orange Workflow Demonstration Sequence (3-Member Team)</h2>
+<table>
+  <thead><tr><th>Step / Presenter</th><th>Widgets to Open Live</th><th>Key Actions &amp; Talking Points for Examiners</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Member 1 (Data &amp; EDA)</strong><br>~2 minutes</td><td><code>Airfoil_DSAI_Complete_Workflow.ows</code> &rarr; <em>File</em>, <em>Select Columns</em>, <em>Data Info</em>, <em>Scatter: Freq vs SSPL</em><br>+ <code>Airfoil_Data_Quality_Audit.ows</code></td>
+    <td>Show <code>airfoil_original.csv</code> loading (1,503 rows, 0 missing); show <em>Select Columns</em> keeping <code>attack-angle</code> as Continuous numeric and <code>scaled-sound-pressure</code> as Target; demonstrate the frequency roll-off above 2 kHz; switch briefly to <em>Data Quality Audit</em> to show <code>15 (1%)</code> missing and <code>713.0 m/s</code> Box Plot outliers detected &amp; cleaned.</td></tr>
+    <tr><td><strong>2. Member 2 (Modeling &amp; Experiment)</strong><br>~2.5 minutes</td><td><em>Preprocess</em>, <em>Linear Regression</em>, <em>Random Forest</em>, <em>SVM</em>, <em>Test &amp; Score (Main)</em>, <em>Test &amp; Score (RF Experiment)</em></td>
+    <td>Explain why <em>Preprocess (Standardize &mu;=0, &sigma;&sup2;=1)</em> connects to <em>Test &amp; Score</em>&rsquo;s Preprocessor input (fold-safe, no leakage); point out <em>SVM</em> unlimited iterations + <em>C=100, &gamma;=0.5</em>; open <em>Test &amp; Score (Main)</em> to verify 10-fold CV numbers (RF 1.919 dB vs SVM 2.383 dB vs OLS 4.834 dB); open <em>Test &amp; Score (RF Experiment)</em> to demonstrate 50/100/200 tree results and runtime trade-off.</td></tr>
+    <tr><td><strong>3. Member 3 (Residuals &amp; Ethics)</strong><br>~2 minutes</td><td><em>Scatter: Actual vs CV Pred</em>, <em>Formula (Residual)</em>, <em>Scatter: Residuals vs Actual</em>, <em>Predictions (Full-Fit Check)</em></td>
+    <td>Show Actual vs CV Predicted (<em>r</em> = 0.96); open <em>Residuals vs Actual</em> to highlight extreme high-AoA/short-chord errors (+12.61 dB); contrast <em>Predictions</em> full-fit R&sup2;=0.978 against 10-fold CV R&sup2;=0.923; close with domain generalization &amp; sensor-reliability safeguards.</td></tr>
+  </tbody>
+</table>
+
+<h2>Part B — 28 Viva Questions and Model Answers</h2>
+<div class="qa"><h4>1. What is an airfoil?</h4><p>An airfoil is the cross-sectional aerodynamic shape of a lifting surface—such as an aircraft wing, helicopter rotor blade, propeller, or wind-turbine blade—engineered to generate aerodynamic lift while minimizing drag as fluid flows around it.</p></div>
+<div class="qa"><h4>2. What is NACA 0012?</h4><p>NACA 0012 is a classic symmetric four-digit airfoil profile standardized by the National Advisory Committee for Aeronautics (NACA): '00' denotes zero camber (symmetric top and bottom surfaces) and '12' indicates a maximum thickness equal to 12% of the chord length.</p></div>
+<div class="qa"><h4>3. What is airfoil self-noise?</h4><p>Airfoil self-noise is the aerodynamic acoustic radiation generated solely by the interaction of an airfoil's own boundary layer and wake with its surface—especially at the trailing edge—without contributions from propulsion engines or incoming free-stream turbulence.</p></div>
+<div class="qa"><h4>4. Why is noise prediction relevant to aerospace engineering?</h4><p>Predicting self-noise helps aerospace and wind-energy engineers identify noisy operating regimes (e.g., steep angles of attack or high tip speeds) during preliminary design, support community-noise mitigation around airports and wind farms, and prioritize costly anechoic wind-tunnel tests.</p></div>
+<div class="qa"><h4>5. What is the source of this dataset?</h4><p>The dataset is UCI Machine Learning Repository Dataset ID 291 ('Airfoil Self-Noise', DOI: 10.24432/C5VW2C), contributed by Thomas Brooks, D. Pope, and Michael Marcolini (1989) from NASA Langley Research Center.</p></div>
+<div class="qa"><h4>6. How was the experimental data obtained?</h4><p>NASA researchers tested two- and three-dimensional NACA 0012 airfoil blade sections across six chord lengths (0.0254–0.3048 m), four flow velocities (31.7–71.3 m/s), and 27 angles of attack (0–22.2 degrees) in an anechoic wind tunnel while holding span and microphone observer location fixed.</p></div>
+<div class="qa"><h4>7. What are the five input variables (with units)?</h4><p>(1) frequency in Hz, (2) attack-angle in degrees, (3) chord-length in meters, (4) free-stream-velocity in m/s, and (5) suction-side-displacement-thickness in meters.</p></div>
+<div class="qa"><h4>8. What is the target variable (and what unit is it in)?</h4><p>scaled-sound-pressure, representing the measured scaled acoustic sound pressure level in decibels (dB), ranging from 103.380 dB to 140.987 dB (mean 124.836 dB, median 125.721 dB) across all 1,503 records.</p></div>
+<div class="qa"><h4>9. Why did you select regression instead of classification or clustering?</h4><p>The target scaled-sound-pressure is a continuous numerical quantity in decibels across 1,456 unique values. Regression preserves quantitative dB precision needed for acoustic analysis, whereas classification discards continuous magnitude and clustering lacks predictive supervision.</p></div>
+<div class="qa"><h4>10. Why did you select Linear Regression as a baseline?</h4><p>Ordinary Least Squares (OLS) Linear Regression provides a fast, transparent parametric benchmark (Train time 0.082 s in Orange) with explicit signed coefficients, testing how much SSPL variance can be explained by additive linear relationships alone (R^2 = 0.509).</p></div>
+<div class="qa"><h4>11. What is Random Forest regression?</h4><p>Random Forest is an ensemble learning method that trains multiple CART regression trees on bootstrap resamples of the training data, evaluating random feature subsets at splits and averaging tree predictions to capture nonlinear interactions while controlling variance.</p></div>
+<div class="qa"><h4>12. What is Support Vector Regression (SVM/SVR)?</h4><p>Support Vector Regression fits an epsilon-insensitive regression function in a high-dimensional kernel feature space (here RBF kernel) by minimizing structural complexity while penalizing deviations larger than epsilon (C = 100.0, epsilon = 0.10, gamma = 0.50).</p></div>
+<div class="qa"><h4>13. What is overfitting, and did you observe an example in Orange?</h4><p>Overfitting occurs when a flexible model memorizes training-set noise and performs far better on training data than unseen data. In Orange's Predictions widget on full training data, Random Forest achieved RMSE = 1.028 dB (R^2 = 0.978), compared with RMSE = 1.919 dB (R^2 = 0.923) under true out-of-fold 10-fold CV.</p></div>
+<div class="qa"><h4>14. What is cross-validation?</h4><p>Cross-validation partitions the dataset into k disjoint subsets (folds), iteratively training the model (and any fold-dependent preprocessors) on k-1 folds and evaluating predictions on the held-out fold so every observation receives an independent out-of-sample prediction.</p></div>
+<div class="qa"><h4>15. Why did you use ten-fold cross-validation?</h4><p>Ten-fold CV uses 90% of the 1,503 observations (~1,353 rows) for training in each fold while testing every single instance once across 10 balanced folds, offering a low-bias, low-variance generalization estimate compared to a single 70/30 split.</p></div>
+<div class="qa"><h4>16. What are RMSE and MAE, and how do they differ?</h4><p>MAE is the average absolute residual in dB (1.386 dB for RF-100), weighting all errors linearly. RMSE is the square root of mean squared residuals in dB (1.919 dB for RF-100), penalizing large extreme misses more heavily—useful when big dB errors are costly.</p></div>
+<div class="qa"><h4>17. What does R^2 mean (and can it be negative)?</h4><p>R^2 (coefficient of determination) measures the fraction of target variance explained by the model relative to predicting the constant sample mean. Yes, it can be negative when a poorly converged or misspecified model performs worse than the mean baseline—as we observed when Orange's default SVM max_iter=100 yielded R^2 = -0.381.</p></div>
+<div class="qa"><h4>18. Which model performed best in your actual Orange experiment?</h4><p>Random Forest (100 Trees) performed best under 10-fold CV, achieving RMSE = 1.919 dB, MAE = 1.386 dB, and R^2 = 0.923—outperforming SVM (RMSE = 2.383 dB, R^2 = 0.881) and Linear Regression (RMSE = 4.834 dB, R^2 = 0.509), with Bayesian MSE probability p = 0.994 vs SVM and p = 1.000 vs Linear Regression.</p></div>
+<div class="qa"><h4>19. What is your controlled experiment?</h4><p>We varied strictly one factor—Random Forest tree count across RF-1 (50 trees), RF-2 (100 trees), and RF-3 (200 trees)—while keeping the original dataset, 5 features, min_samples_split=5, random_state=0, fold-safe normalization, and 10-fold CV (random_state=42) identical.</p></div>
+<div class="qa"><h4>20. What happened when the number of trees changed from 50 to 100 to 200?</h4><p>Error barely changed: RMSE moved from 1.921 dB (50 trees) to 1.919 dB (100 trees) to 1.910 dB (200 trees), and R^2 stayed at 0.922–0.923 (only 0.57% RMSE improvement), whereas 10-fold training time quadrupled from 2.497 s to 5.213 s to 10.254 s.</p></div>
+<div class="qa"><h4>21. How did you handle missing values in the data-quality demonstration?</h4><p>Because the original dataset had 0 missing values, we injected 15 missing free-stream-velocity entries (~1%, seed=42) into airfoil_modified_corrupted.csv, detected them in Orange Data Info and Column Statistics, and imputed them using the robust sample median (39.6 m/s) in airfoil_cleaned.csv.</p></div>
+<div class="qa"><h4>22. Why did you create a modified corrupted dataset instead of using it for main modeling?</h4><p>The assignment requires demonstrating detection and cleaning of >=3 realistic quality issues when the original UCI dataset has none. Keeping the corrupted/cleaned copies isolated ensures the main ML comparison reflects genuine NASA measurements without imputation artifacts.</p></div>
+<div class="qa"><h4>23. What are the main limitations of this study?</h4><p>The dataset covers only one symmetric airfoil (NACA 0012), four discrete subsonic speeds (31.7–71.3 m/s), six laboratory chords, and a single fixed observer position; high-angle stall cases (17.4–22.2 deg) exhibit larger residuals (up to +12.61 dB) due to sparse sampling and abrupt separation noise.</p></div>
+<div class="qa"><h4>24. Does correlation prove causation?</h4><p>No. For instance, frequency shows Pearson r = -0.3907 and attack-angle shows r = -0.1561 with SSPL, yet physical acoustic generation depends on nonlinear coupled boundary-layer physics, test-matrix sampling design, and experimental conditions rather than isolated bivariate correlations.</p></div>
+<div class="qa"><h4>25. Can this ML model replace physical aerospace experiments or aircraft certification?</h4><p>No. It serves only as an exploratory screening or preliminary trend-estimation aid within tested NACA 0012 wind-tunnel limits; real aircraft certification and design specifications require physical wind-tunnel testing, full-scale flight testing, and validated aeroacoustic standards.</p></div>
+<div class="qa"><h4>26. [Workflow] What discrepancy did you find in UCI's attack-angle metadata and how did you handle it?</h4><p>UCI's API metadata erroneously labels attack-angle as 'Binary', whereas the actual .dat file contains 27 numeric values from 0.0 to 22.2 deg (including 23 fractional decimals). We verified the raw tokens and enforced Continuous numeric representation via Select Columns in Orange.</p></div>
+<div class="qa"><h4>27. [Workflow] How did you prevent data leakage during feature scaling in Orange?</h4><p>Instead of normalizing the full table before cross-validation, we connected Preprocess (Standardize to mu=0, sigma^2=1) into Test and Score's Preprocessor input port so scaling parameters are learned inside each training fold only, with target transformation verified as 0.0 dB.</p></div>
+<div class="qa"><h4>28. [Workflow] Why did Orange's default SVM perform poorly before tuning?</h4><p>In Orange 3.41.0, the SVM widget defaults to limit_iter=True with max_iter=100, which stops LIBSVM early before convergence (producing R^2 = -0.381, RMSE = 8.103 dB). Unchecking Iteration limit and setting C=100, gamma=0.5 raised 10-fold CV R^2 to 0.881 (RMSE = 2.383 dB).</p></div>
+
+</body>
+</html>

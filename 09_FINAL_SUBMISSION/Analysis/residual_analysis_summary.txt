@@ -1,0 +1,16 @@
+Best Model (10-Fold CV): Random Forest (100 Trees)
+Observations evaluated: 1503
+Mean Residual (bias): -0.090218 dB
+Std Dev of Residuals: 1.917876 dB
+Median Residual: +0.030656 dB
+Min Residual (max overprediction): -8.334919 dB
+Max Residual (max underprediction): +12.611919 dB
+Residuals within +/-2 dB: 1184 / 1503 (78.78%)
+Residuals within +/-5 dB: 1470 / 1503 (97.80%)
+
+Top 5 Largest Absolute Residuals:
+  Row 1029: freq=1250.0 Hz, AoA=22.2 deg, chord=0.0254 m, vel=71.3 m/s, actual=140.987 dB, pred=128.375 dB, residual=+12.612 dB
+  Row 1028: freq=630.0 Hz, AoA=17.4 deg, chord=0.0254 m, vel=31.7 m/s, actual=136.886 dB, pred=126.622 dB, residual=+10.264 dB
+  Row 1030: freq=630.0 Hz, AoA=22.2 deg, chord=0.0254 m, vel=39.6 m/s, actual=137.026 dB, pred=128.150 dB, residual=+8.876 dB
+  Row 275: freq=630.0 Hz, AoA=22.2 deg, chord=0.0254 m, vel=71.3 m/s, actual=120.657 dB, pred=128.992 dB, residual=-8.335 dB
+  Row 124: freq=1000.0 Hz, AoA=17.4 deg, chord=0.0254 m, vel=39.6 m/s, actual=138.274 dB, pred=129.994 dB, residual=+8.280 dB

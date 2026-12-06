@@ -1,0 +1,29 @@
+step,row_id_1based,column,before_value,after_value,method
+1 - Duplicate Removal,1504,ALL_COLUMNS,2000|0|0.2286|71.3|0.00214345|128.244,<REMOVED>,Exact duplicate of row 191 detected and removed.
+1 - Duplicate Removal,1505,ALL_COLUMNS,3150|0|0.2286|71.3|0.00214345|127.834,<REMOVED>,Exact duplicate of row 193 detected and removed.
+1 - Duplicate Removal,1506,ALL_COLUMNS,2000|7.3|0.2286|71.3|0.0104404|122.708,<REMOVED>,Exact duplicate of row 401 detected and removed.
+1 - Duplicate Removal,1507,ALL_COLUMNS,1250|5.4|0.1524|39.6|0.00485029|127.117,<REMOVED>,Exact duplicate of row 575 detected and removed.
+1 - Duplicate Removal,1508,ALL_COLUMNS,315|12.6|0.1524|39.6|0.0584113|116.020,<REMOVED>,Exact duplicate of row 712 detected and removed.
+1 - Duplicate Removal,1509,ALL_COLUMNS,1000|11.2|0.0508|71.3|0.014072|136.941,<REMOVED>,Exact duplicate of row 849 detected and removed.
+1 - Duplicate Removal,1510,ALL_COLUMNS,800|0|0.1016|71.3|0.00121072|126.805,<REMOVED>,Exact duplicate of row 1242 detected and removed.
+1 - Duplicate Removal,1511,ALL_COLUMNS,400|15.6|0.1016|71.3|0.0437259|134.058,<REMOVED>,Exact duplicate of row 1477 detected and removed.
+1 - Duplicate Removal,1512,ALL_COLUMNS,2000|15.6|0.1016|71.3|0.0437259|119.888,<REMOVED>,Exact duplicate of row 1484 detected and removed.
+1 - Duplicate Removal,1513,ALL_COLUMNS,2000|15.6|0.1016|39.6|0.0528487|110.894,<REMOVED>,Exact duplicate of row 1498 detected and removed.
+2 - Outlier Restoration,369,free-stream-velocity,713.0,71.3,Flagged (> IQR upper fence 118.85 m/s); restored from untouched original experimental record.
+2 - Outlier Restoration,397,free-stream-velocity,713.0,71.3,Flagged (> IQR upper fence 118.85 m/s); restored from untouched original experimental record.
+2 - Outlier Restoration,636,free-stream-velocity,713.0,71.3,Flagged (> IQR upper fence 118.85 m/s); restored from untouched original experimental record.
+3 - Median Imputation,69,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,188,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,347,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,352,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,392,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,576,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,629,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,874,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,1010,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,1015,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,1034,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,1047,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,1291,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,1298,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.
+3 - Median Imputation,1374,free-stream-velocity,<MISSING>,39.6,Imputed missing velocity with sample median (39.6 m/s) across non-missing records.

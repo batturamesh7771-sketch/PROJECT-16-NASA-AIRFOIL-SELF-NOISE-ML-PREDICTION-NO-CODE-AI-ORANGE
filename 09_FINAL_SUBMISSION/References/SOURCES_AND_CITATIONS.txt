@@ -1,0 +1,9 @@
+PRIMARY DATASET CITATION
+Brooks, T., Pope, D., & Marcolini, M. (1989). Airfoil Self-Noise [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5VW2C.
+
+TECHNICAL REPORT REFERENCE
+Brooks, T. F., Pope, D. S., & Marcolini, M. A. (1989). Airfoil Self-Noise and Prediction. NASA Reference Publication 1218, NASA Langley Research Center.
+
+SOFTWARE PLATFORM
+Demsar, J., et al. (2013). Orange: Data Mining Toolbox in Python. JMLR 14(1), 2349-2353.
+Orange Data Mining 3.41.0 Documentation & Widget Catalog: https://orangedatamining.com/widget-catalog/
